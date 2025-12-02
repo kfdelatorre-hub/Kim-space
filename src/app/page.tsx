@@ -1,65 +1,114 @@
-import Image from "next/image";
+"use client";
+
+import React from "react";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="relative flex min-h-screen flex-col bg-black text-white font-sans overflow-hidden">
+
+      {/* Floating Orbs */}
+      <div className="absolute inset-0 overflow-hidden -z-20 pointer-events-none">
+        <div className="orb orb1 bg-blue-500/20"></div>
+        <div className="orb orb2 bg-blue-400/15"></div>
+        <div className="orb orb3 bg-blue-300/10"></div>
+      </div>
+
+      {/* Parallax Glow */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[900px] h-[900px] rounded-full bg-blue-500/10 blur-[180px] animate-slow-pulse" />
+      </div>
+
+      {/* Header */}
+      <header className="w-full py-4 px-4 sm:px-6 flex justify-between items-center bg-black/80 backdrop-blur border-b border-blue-900 shadow-lg animate-fade-in">
+        <h1 className="relative text-2xl sm:text-4xl font-bold text-blue-400 shimmer"></h1>
+
+        <nav className="space-x-2 sm:space-x-4 flex items-center">
+          <Link
+            href="/login"
+            className="px-3 py-1.5 text-sm sm:px-4 sm:py-2 rounded-full border border-blue-400/40 hover:bg-blue-400/20 hover:text-white transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Login
+          </Link>
+
+          <Link
+            href="/register"
+            className="px-3 py-1.5 text-sm sm:px-4 sm:py-2 rounded-full border border-blue-400/40 hover:bg-blue-400/20 hover:text-white transition"
           >
-            Documentation
-          </a>
-        </div>
+            Register
+          </Link>
+        </nav>
+      </header>
+
+      {/* Hero Section: Black-Blue Theme */}
+      <main
+        className="flex flex-col items-center text-center px-4 sm:px-12 py-20 sm:py-32 animate-fade-in-slow w-full"
+        style={{
+          backgroundImage: "linear-gradient(to bottom, #000 80%, #001f4d 95%, #0033aa 100%)",
+          minHeight: "calc(100vh - 64px)",
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover",
+        }}
+      >
+        <h2 className="text-3xl sm:text-5xl font-bold mb-4 text-white-400 drop-shadow-[0_0_10px_rgba(0,123,255,0.5)]">
+          KIM'S SPACE
+        </h2>
+
+        <p className="max-w-xl text-blue-200/80 mb-4 text-base sm:text-xl leading-relaxed">
+          My private space, where dark meets calm blue vibes.
+        </p>
+
+        {/* Removed the horizontal line here */}
       </main>
+
+      {/* Footer */}
+      <footer className="mt-auto py-6 text-center text-sm text-blue-200/50 border-t border-blue-900 bg-black/80 backdrop-blur shadow-inner animate-fade-in-slow">
+        <p className="hover:text-blue-400 transition">
+          © {new Date().getFullYear()} Kim • All rights reserved
+        </p>
+      </footer>
+
+      {/* Animations & Orbs CSS */}
+      <style>{`
+        @keyframes fade-in {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slow-pulse {
+          0%, 100% { opacity: 0.25; }
+          50% { opacity: 0.35; }
+        }
+        @keyframes float {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
+          100% { transform: translateY(0px); }
+        }
+        @keyframes shimmer {
+          0% { background-position: -200px 0; }
+          100% { background-position: 200px 0; }
+        }
+        .animate-fade-in { animation: fade-in 0.9s ease-out forwards; }
+        .animate-fade-in-slow { animation: fade-in 1.4s ease-out forwards; }
+        .animate-slow-pulse { animation: slow-pulse 6s ease-in-out infinite; }
+
+        .shimmer {
+          background: linear-gradient(90deg, #00aaff, #ffffff60, #00aaff);
+          background-size: 200px 100%;
+          -webkit-background-clip: text;
+          color: transparent;
+          animation: shimmer 2.5s infinite linear;
+        }
+
+        .orb {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(100px);
+          opacity: 0.15;
+        }
+        .orb1 { width: 350px; height: 350px; top: 10%; left: 5%; animation: float 6s ease-in-out infinite; }
+        .orb2 { width: 280px; height: 280px; bottom: 15%; right: 8%; animation: float 7s ease-in-out infinite reverse; }
+        .orb3 { width: 200px; height: 200px; top: 70%; left: 50%; animation: float 8s ease-in-out infinite; }
+      `}</style>
     </div>
   );
 }
